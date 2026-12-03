@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Assemblage sans code. Il transporte ffmpeg (et ses bibliothèques) en ressources.
+       L'interface ne le charge que si ffmpeg manque sur le poste, pour le déposer dans le profil, une fois.
+       ffmpeg est pris là où Download Everything a déposé le sien. Autre emplacement : dotnet publish -p:DossierFfmpeg="..." -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RecordEverything.Charge</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+    <DossierFfmpeg Condition="'$(DossierFfmpeg)' == ''">$(LOCALAPPDATA)\Download Everything</DossierFfmpeg>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(DossierFfmpeg)\ffmpeg.ex*;$(DossierFfmpeg)\*.dll;$(DossierFfmpeg)\LICENCE-ffmpeg.tx*"
+                      LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
+</Project>

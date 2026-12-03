@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests du moteur (Commandes, Enregistreur, Son, Ecrans, Reglages, liés tels quels), avec le vrai ffmpeg du poste.
+       Lancer : dotnet test tests -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Commandes.cs" Link="Commandes.cs" />
+    <Compile Include="..\Enregistreur.cs" Link="Enregistreur.cs" />
+    <Compile Include="..\Son.cs" Link="Son.cs" />
+    <Compile Include="..\Ecrans.cs" Link="Ecrans.cs" />
+    <Compile Include="..\Reglages.cs" Link="Reglages.cs" />
+    <Compile Include="..\Outils.cs" Link="Outils.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+</Project>
